@@ -289,8 +289,6 @@
             gap: 10px;
         }
 
-        /* Invoice preview */
-
         #invoiceSection {
             max-width: 850px;
             margin: 35px auto;
@@ -663,32 +661,40 @@
             </div>
         </div>
 
-        <form id="loginForm">
-            <label class="field-label" for="adminEmail">البريد الإلكتروني</label>
+        <form id="loginForm" autocomplete="off">
+
+            <label class="field-label" for="adminEmail">
+                البريد الإلكتروني
+            </label>
+
             <input
                 class="field"
                 type="email"
                 id="adminEmail"
+                name="admin-login-email"
                 placeholder="admin@example.com"
-                autocomplete="username"
+                autocomplete="off"
                 required
             >
 
             <label class="field-label" for="adminPassword" style="margin-top:17px">
                 كلمة المرور
             </label>
+
             <input
                 class="field"
                 type="password"
                 id="adminPassword"
+                name="admin-login-password"
                 placeholder="أدخل كلمة المرور"
-                autocomplete="current-password"
+                autocomplete="new-password"
                 required
             >
 
             <button id="loginButton" class="main-button" type="submit">
                 تسجيل الدخول
             </button>
+
         </form>
 
         <div id="loginMessage" class="result-message"></div>
@@ -707,6 +713,7 @@
         </div>
 
         <form id="searchForm">
+
             <label class="field-label" for="invoiceNumber">
                 رقم الفاتورة
             </label>
@@ -715,8 +722,7 @@
                 type="text"
                 id="invoiceNumber"
                 class="field ltr"
-                placeholder="NOW-202612-0048"
-                value="NOW-202612-0048"
+                placeholder="NOW-202612-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
                 autocomplete="off"
                 spellcheck="false"
                 required
@@ -725,11 +731,11 @@
             <button id="searchButton" type="submit" class="main-button">
                 ⌕ البحث عن الفاتورة
             </button>
+
         </form>
 
         <div class="hint">
-            مثال على رقم الفاتورة:
-            <strong>NOW-202612-0048</strong>
+            رقم الفاتورة يبدأ بـ NOW- ثم السنة والشهر ثم رمز عشوائي.
         </div>
 
         <div id="resultMessage" class="result-message"></div>
@@ -800,6 +806,7 @@
             </table>
 
             <div class="invoice-totals">
+
                 <div class="total-row">
                     <span>المجموع قبل الخصم</span>
                     <strong id="viewSubtotal" class="money"></strong>
@@ -814,6 +821,7 @@
                     <span>المجموع النهائي</span>
                     <strong id="viewTotal" class="money"></strong>
                 </div>
+
             </div>
 
             <div class="invoice-footer">
@@ -832,17 +840,25 @@
 </footer>
 
 <script>
+
     // ==========================================
     // 1. SUPABASE CONFIGURATION
     // ==========================================
 
     const SUPABASE_URL = "https://uwakfvdhxhxgrmgoyqdk.supabase.co";
 
-    const SUPABASE_KEY = "sb_publishable_xmCdPhbalGBAlnF8ndun9w_Hea1aO6a";
+    const SUPABASE_KEY = "sb_publishable_xmCdPhbalGBAlnF8ndun9w_Hea1a";
 
     const supabaseClient = window.supabase.createClient(
         SUPABASE_URL,
-        SUPABASE_KEY
+        SUPABASE_KEY,
+        {
+            auth: {
+                persistSession: false,
+                autoRefreshToken: false,
+                detectSessionInUrl: false
+            }
+        }
     );
 
 
@@ -857,6 +873,9 @@
     const loginForm = document.getElementById("loginForm");
     const loginButton = document.getElementById("loginButton");
     const loginMessage = document.getElementById("loginMessage");
+
+    const adminEmailInput = document.getElementById("adminEmail");
+    const adminPasswordInput = document.getElementById("adminPassword");
 
     const searchForm = document.getElementById("searchForm");
     const searchButton = document.getElementById("searchButton");
@@ -928,9 +947,18 @@
         });
     }
 
+    function clearLoginFields() {
+        loginForm.reset();
+        adminEmailInput.value = "";
+        adminPasswordInput.value = "";
+    }
+
     function setLoggedInUI(isLoggedIn) {
+
         loginSection.classList.toggle("hidden", isLoggedIn);
+
         searchSection.classList.toggle("hidden", !isLoggedIn);
+
         logoutButton.classList.toggle("hidden", !isLoggedIn);
 
         if (!isLoggedIn) {
@@ -944,19 +972,25 @@
     // ==========================================
 
     async function checkAdminSession() {
+
         const {
             data: { session },
             error
         } = await supabaseClient.auth.getSession();
 
         if (error) {
+
             setLoggedInUI(false);
+
             showMessage(loginMessage, error.message, "error");
+
             return false;
         }
 
         if (!session) {
+
             setLoggedInUI(false);
+
             return false;
         }
 
@@ -966,6 +1000,7 @@
             session.user.app_metadata.role === "admin";
 
         if (!isAdmin) {
+
             await supabaseClient.auth.signOut();
 
             setLoggedInUI(false);
@@ -980,6 +1015,9 @@
         }
 
         setLoggedInUI(true);
+
+        clearLoginFields();
+
         hideMessage(loginMessage);
 
         return true;
@@ -991,17 +1029,21 @@
     // ==========================================
 
     loginForm.addEventListener("submit", async function(event) {
+
         event.preventDefault();
 
         hideMessage(loginMessage);
 
-        const email = document.getElementById("adminEmail").value.trim();
-        const password = document.getElementById("adminPassword").value;
+        const email = adminEmailInput.value.trim();
+
+        const password = adminPasswordInput.value;
 
         loginButton.disabled = true;
+
         loginButton.textContent = "جارٍ تسجيل الدخول...";
 
         try {
+
             const { data, error } =
                 await supabaseClient.auth.signInWithPassword({
                     email: email,
@@ -1018,6 +1060,7 @@
                 data.user.app_metadata.role === "admin";
 
             if (!isAdmin) {
+
                 await supabaseClient.auth.signOut();
 
                 throw new Error(
@@ -1027,6 +1070,9 @@
 
             setLoggedInUI(true);
 
+            // تفريغ البريد وكلمة المرور بعد الدخول
+            clearLoginFields();
+
             showMessage(
                 resultMessage,
                 "تم تسجيل الدخول بنجاح. يمكنك الآن البحث عن الفواتير.",
@@ -1034,13 +1080,17 @@
             );
 
         } catch (error) {
+
             showMessage(
                 loginMessage,
                 error.message || "حدث خطأ أثناء تسجيل الدخول.",
                 "error"
             );
+
         } finally {
+
             loginButton.disabled = false;
+
             loginButton.textContent = "تسجيل الدخول";
         }
     });
@@ -1051,21 +1101,34 @@
     // ==========================================
 
     logoutButton.addEventListener("click", async function() {
+
         logoutButton.disabled = true;
 
-        const { error } = await supabaseClient.auth.signOut();
+        const { error } = await supabaseClient.auth.signOut({
+            scope: "local"
+        });
 
         logoutButton.disabled = false;
 
         if (error) {
+
             alert("تعذر تسجيل الخروج: " + error.message);
+
             return;
         }
 
         setLoggedInUI(false);
+
         hideMessage(loginMessage);
+
         hideMessage(resultMessage);
+
+        // تفريغ جميع الخانات
+        clearLoginFields();
+
         invoiceInput.value = "";
+
+        searchForm.reset();
     });
 
 
@@ -1074,32 +1137,42 @@
     // ==========================================
 
     searchForm.addEventListener("submit", async function(event) {
+
         event.preventDefault();
 
         invoiceSection.classList.add("hidden");
+
         hideMessage(resultMessage);
 
         const invoiceNumber = invoiceInput.value.trim().toUpperCase();
 
-        const pattern = /^NOW-\d{6}-\d{4}$/;
+        // قبول الفواتير القديمة والجديدة
+        const pattern = /^NOW-\d{6}-(?:\d{4}|[A-F0-9]{32})$/;
 
         if (!pattern.test(invoiceNumber)) {
+
             showMessage(
                 resultMessage,
-                "رقم الفاتورة غير صالح. مثال: NOW-202612-0048",
+                "رقم الفاتورة غير صالح. تأكد من الرقم وحاول مرة أخرى.",
                 "error"
             );
+
             return;
         }
 
         searchButton.disabled = true;
+
         searchButton.textContent = "جارٍ البحث عن الفاتورة...";
 
         try {
+
             const isAdmin = await checkAdminSession();
 
             if (!isAdmin) {
-                throw new Error("انتهت جلسة الإدارة. سجل الدخول من جديد.");
+
+                throw new Error(
+                    "انتهت جلسة الإدارة. سجل الدخول من جديد."
+                );
             }
 
             // Get the order
@@ -1116,11 +1189,13 @@
             }
 
             if (!order) {
+
                 showMessage(
                     resultMessage,
                     "لم يتم العثور على فاتورة بهذا الرقم. تأكد من الرقم وحاول مرة أخرى.",
                     "error"
                 );
+
                 return;
             }
 
@@ -1137,6 +1212,7 @@
             }
 
             if (!items || items.length === 0) {
+
                 throw new Error(
                     "تم العثور على الطلب، لكن لم يتم العثور على المنتجات المرتبطة به."
                 );
@@ -1158,6 +1234,7 @@
             });
 
         } catch (error) {
+
             console.error("Invoice search error:", error);
 
             showMessage(
@@ -1167,7 +1244,9 @@
             );
 
         } finally {
+
             searchButton.disabled = false;
+
             searchButton.textContent = "⌕ البحث عن الفاتورة";
         }
     });
@@ -1188,8 +1267,11 @@
         );
 
         setText("viewCustomerCity", order.customer_city);
+
         setText("viewCustomerPhone", order.customer_phone);
+
         setText("viewCustomerAddress", order.customer_address);
+
         setText("viewCustomerEmail", order.customer_email);
 
         setText("viewInvoiceDate", formatDate(order.created_at));
@@ -1208,6 +1290,7 @@
         itemsContainer.innerHTML = "";
 
         items.forEach(function(item) {
+
             const row = document.createElement("tr");
 
             const imageHTML = item.product_image
@@ -1217,6 +1300,7 @@
             const productName = escapeHTML(item.product_name || "منتج");
 
             const price = money(item.unit_price);
+
             const quantity = Number(item.quantity || 0);
 
             const discountPercent = Number(item.discount_percent || 0);
@@ -1240,7 +1324,9 @@
         });
 
         setText("viewSubtotal", money(order.subtotal));
+
         setText("viewDiscount", money(order.discount_total));
+
         setText("viewTotal", money(order.total));
     }
 
@@ -1250,6 +1336,11 @@
     // ==========================================
 
     async function initializeAdmin() {
+
+        clearLoginFields();
+
+        invoiceInput.value = "";
+
         await checkAdminSession();
     }
 

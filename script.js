@@ -191,17 +191,21 @@ const productImages = {
 const whatsappNumber = "212606381853";
 
 const SUPABASE_URL = "https://uwakfvdhxhxgrmgoyqdk.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY =
-    "sb_publishable_xmCdPhbalGBAlnF8ndun9w_Hea1aO6a";
 
-let supabaseClient = null;
+const SUPABASE_KEY = "sb_publishable_xmCdPhbalGBAlnF8ndun9w_Hea1a";
 
-if (window.supabase && window.supabase.createClient) {
-    supabaseClient = window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_PUBLISHABLE_KEY
-    );
-}
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY,
+    {
+        auth: {
+            persistSession: false,
+            autoRefreshToken: false,
+            detectSessionInUrl: false
+        }
+    }
+);
+
 
 
 // =====================================
