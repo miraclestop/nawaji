@@ -192,7 +192,7 @@ const whatsappNumber = "212606381853";
 
 const SUPABASE_URL = "https://uwakfvdhxhxgrmgoyqdk.supabase.co";
 
-const SUPABASE_KEY = "sb_publishable_xmCdPhbalGBAlnF8ndun9w_Hea1a";
+const SUPABASE_KEY = "sb_publishable_xmCdPhbalGBAlnF8ndun9w_Hea1aO6a";
 
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
