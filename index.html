@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>تعاونية النواجي الفلاحية | منتجات الأركان</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.png">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="logo">
+            <span class="logo-icon">🌳</span>
+            <div>
+                <h2>تعاونية النواجي الفلاحية</h2>
+                <p>Coopérative Al-Nowaji</p>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <a href="#home" data-i18n="nav_home">الرئيسية</a>
+            <a href="#products" data-i18n="nav_products">منتجاتنا</a>
+            <a href="#about" data-i18n="nav_about">من نحن</a>
+            <a href="#contact" data-i18n="nav_contact">اتصل بنا</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="language-button" id="languageButton">🌐</button>
+
+            <button class="cart-button" id="cartButton">
+                🛒 <span id="cartCount">0</span>
+            </button>
+        </div>
+
+    </header>
+
+
+    <!-- LANGUAGE POPUP -->
+    <div class="language-overlay" id="languageOverlay">
+
+        <div class="language-popup">
+
+            <button class="close-language" id="closeLanguage">✕</button>
+
+            <h3 data-i18n="choose_language">اختر لغتك</h3>
+
+            <div class="language-list">
+
+                <button class="language-option" data-lang="ar">🇲🇦 العربية</button>
+                <button class="language-option" data-lang="en">🇬🇧 English</button>
+                <button class="language-option" data-lang="fr">🇫🇷 Français</button>
+                <button class="language-option" data-lang="es">🇪🇸 Español</button>
+                <button class="language-option" data-lang="de">🇩🇪 Deutsch</button>
+                <button class="language-option" data-lang="it">🇮🇹 Italiano</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-slideshow">
+
+            <div class="hero-slide slide-1"></div>
+            <div class="hero-slide slide-2"></div>
+
+            <video class="hero-video-slide" muted playsinline preload="auto">
+                <source src="argan-background.mp4" type="video/mp4">
+            </video>
+
+            <div class="hero-slide slide-3"></div>
+            <div class="hero-slide slide-4"></div>
+
+        </div>
+
+        <div class="hero-bg-overlay"></div>
+
+        <div class="hero-content">
+
+            <h1>
+                <span data-i18n="hero_title_1">منتجات الأركان الطبيعية</span>
+                <br>
+                <span data-i18n="hero_title_2">من قلب كلميم</span>
+            </h1>
+
+            <p data-i18n="hero_subtitle">جودة عالية • طبيعية • أصيلة</p>
+
+            <a href="#products" class="hero-button" data-i18n="hero_button">
+                اكتشف منتجاتنا 🌿
+            </a>
+
+        </div>
+
+        <div class="slider-dots">
+            <span class="slider-dot active"></span>
+            <span class="slider-dot"></span>
+            <span class="slider-dot"></span>
+            <span class="slider-dot"></span>
+            <span class="slider-dot"></span>
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+    <section class="features">
+
+        <div class="feature">
+            <span>🌿</span>
+            <h3 data-i18n="feature_1_title">منتجات طبيعية</h3>
+            <p data-i18n="feature_1_text">جودة طبيعية</p>
+        </div>
+
+        <div class="feature">
+            <span>🛡️</span>
+            <h3 data-i18n="feature_2_title">جودة مضمونة</h3>
+            <p data-i18n="feature_2_text">عناية بالمنتجات</p>
+        </div>
+
+        <div class="feature">
+            <span>🚚</span>
+            <h3 data-i18n="feature_3_title">شحن سريع وآمن</h3>
+            <p data-i18n="feature_3_text">توصيل الطلبات</p>
+        </div>
+
+        <div class="feature">
+            <span>🤝</span>
+            <h3 data-i18n="feature_4_title">دعم التعاون المحلي</h3>
+            <p data-i18n="feature_4_text">منتوجات من كلميم</p>
+        </div>
+
+    </section>
+
+
+    <!-- PRODUCTS -->
+    <section class="products-section" id="products">
+
+        <h2 class="section-title" data-i18n="products_title">
+            🌿 منتجاتنا المميزة 🌿
+        </h2>
+
+        <div class="products-grid">
+
+            <!-- PRODUCT 1: ARGAN OIL -->
+            <div class="product-card" data-product-id="1">
+
+                <div class="product-image">
+                    <img src="argan-oil.jpg" alt="زيت الأركان الغذائي والتجميلي">
+                </div>
+
+                <h3 data-i18n="product_1">زيت الأركان الغذائي والتجميلي</h3>
+
+                <p class="product-price">300 DH</p>
+
+                <button class="add-to-cart" data-i18n="add_to_cart">
+                    🛒 أضف إلى السلة
+                </button>
+
+            </div>
+
+
+            <!-- PRODUCT 2: AMLOU -->
+            <div class="product-card" data-product-id="2">
+
+                <div class="product-image">
+                    <img src="amlou.jpg" alt="أملو باللوز والعسل">
+                </div>
+
+                <h3 data-i18n="product_2">أملو باللوز والعسل</h3>
+
+                <p class="product-price">100 DH</p>
+
+                <button class="add-to-cart" data-i18n="add_to_cart">
+                    🛒 أضف إلى السلة
+                </button>
+
+            </div>
+
+
+            <!-- PRODUCT 3: ARGAN SOAP -->
+            <div class="product-card" data-product-id="3">
+
+                <div class="product-image">
+                    <img src="argan-soap.jpg" alt="صابون الأركان الطبيعي">
+                </div>
+
+                <h3 data-i18n="product_3">صابون الأركان الطبيعي</h3>
+
+                <p class="product-price">150 DH</p>
+
+                <button class="add-to-cart" data-i18n="add_to_cart">
+                    🛒 أضف إلى السلة
+                </button>
+
+            </div>
+
+
+            <!-- PRODUCT 4: ARGAN CREAM -->
+            <div class="product-card" data-product-id="4">
+
+                <div class="product-image">
+                    <img src="argan-cream.jpg" alt="كريم الأركان للوجه">
+                </div>
+
+                <h3 data-i18n="product_4">كريم الأركان للوجه</h3>
+
+                <p class="product-price">100 DH</p>
+
+                <button class="add-to-cart" data-i18n="add_to_cart">
+                    🛒 أضف إلى السلة
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT US -->
+    <section class="about-section" id="about">
+
+        <div class="about-image">
+            <img src="cooperative.jpg" alt="واجهة تعاونية النواجي الفلاحية">
+        </div>
+
+        <div class="about-content">
+
+            <h2 data-i18n="about_title">🌿 عن تعاونية النواجي الفلاحية</h2>
+
+            <p data-i18n="about_description">
+                تعاونية النواجي الفلاحية، المتواجدة بمدينة كلميم،
+                تهدف إلى تثمين منتجات الأركان ودعم المنتوج المحلي،
+                وتقديم منتجات طبيعية عالية الجودة.
+            </p>
+
+            <div class="about-info">
+
+                <div>
+                    <span>📍</span>
+                    <p data-i18n="location">كلميم - المغرب</p>
+                </div>
+
+                <div>
+                    <span>👤</span>
+                    <p data-i18n="owner">المالكة: زهرة باعوس</p>
+                </div>
+
+                <div>
+                    <span>🌳</span>
+                    <p data-i18n="activity">إنتاج وتسويق منتجات الأركان</p>
+                </div>
+
+            </div>
+
+            <a href="#contact" class="about-button" data-i18n="about_button">
+                معرفة المزيد ←
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contact">
+
+        <h2 data-i18n="footer_title">🌳 تعاونية النواجي الفلاحية</h2>
+
+        <p data-i18n="footer_subtitle">منتجات طبيعية من قلب كلميم</p>
+
+        <p data-i18n="copyright">
+            © جميع الحقوق محفوظة لتعاونية النواجي الفلاحية
+        </p>
+
+    </footer>
+
+</body>
+</html>

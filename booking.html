@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إتمام الطلب | تعاونية النواجي الفلاحية</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .booking-page {
+            max-width: 1000px;
+            margin: 45px auto;
+            padding: 20px;
+            color: #26352a;
+        }
+
+        .booking-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .booking-heading h1 {
+            color: #245c36;
+            margin-bottom: 10px;
+        }
+
+        .booking-section {
+            background: #fff;
+            border: 1px solid #e5e9e2;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.04);
+        }
+
+        .booking-section h2 {
+            color: #245c36;
+            margin: 0 0 22px;
+            font-size: 21px;
+        }
+
+        .booking-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .booking-field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .booking-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .booking-field label {
+            font-weight: 700;
+        }
+
+        .booking-field input,
+        .booking-field textarea {
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid #d6ded4;
+            border-radius: 9px;
+            padding: 13px;
+            font: inherit;
+            outline: none;
+            background: #fff;
+        }
+
+        .booking-field textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .booking-field input:focus,
+        .booking-field textarea:focus {
+            border-color: #47845a;
+        }
+
+        .booking-field input.invalid,
+        .booking-field textarea.invalid {
+            border-color: #d33;
+        }
+
+        .booking-field input.valid,
+        .booking-field textarea.valid {
+            border-color: #238b50;
+        }
+
+        .field-error {
+            display: none;
+            color: #c62828;
+            font-size: 13px;
+        }
+
+        .field-error.show {
+            display: block;
+        }
+
+        .maps-button {
+            display: inline-block;
+            width: fit-content;
+            padding: 10px 15px;
+            border-radius: 8px;
+            background: #edf4ed;
+            color: #245c36;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .booking-products {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .booking-product {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            border-bottom: 1px solid #e8ece7;
+            padding: 12px 0 18px;
+        }
+
+        .booking-product img {
+            width: 105px;
+            height: 105px;
+            object-fit: cover;
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .booking-product h3 {
+            margin: 0 0 8px;
+            color: #245c36;
+        }
+
+        .booking-product p {
+            margin: 5px 0;
+        }
+
+        .booking-product-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .booking-product-controls button {
+            border: 0;
+            border-radius: 7px;
+            padding: 7px 12px;
+            background: #edf4ed;
+            color: #245c36;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .booking-product-controls .booking-remove {
+            background: #fff0f0;
+            color: #bd2929;
+        }
+
+        .booking-empty {
+            text-align: center;
+            padding: 25px;
+            line-height: 1.9;
+        }
+
+        .booking-empty a {
+            color: #245c36;
+            font-weight: 700;
+        }
+
+        .booking-summary {
+            max-width: 480px;
+            margin-right: auto;
+            line-height: 2.2;
+        }
+
+        .booking-summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .booking-final-total {
+            border-top: 2px solid #245c36;
+            padding-top: 10px;
+            margin-top: 10px;
+            font-size: 21px;
+            font-weight: 800;
+            color: #245c36;
+        }
+
+        .payment-choice {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #d6ded4;
+            border-radius: 10px;
+            background: #f7faf6;
+            color: #245c36;
+            font: inherit;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        #paymentStatus {
+            display: block;
+            margin-top: 12px;
+            font-weight: 700;
+        }
+
+        .complete-order-button {
+            width: 100%;
+            padding: 16px;
+            border: 0;
+            border-radius: 11px;
+            background: #245c36;
+            color: white;
+            font-size: 17px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .complete-order-button:hover {
+            background: #194629;
+        }
+
+        .complete-order-button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .booking-note {
+            color: #66736a;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-top: 12px;
+        }
+
+        .payment-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0,0,0,.55);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .payment-modal.active {
+            display: flex;
+        }
+
+        .payment-modal-content {
+            width: min(420px, 100%);
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .payment-modal-content h3 {
+            color: #245c36;
+        }
+
+        .payment-modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .payment-modal-actions button {
+            flex: 1;
+            border: 0;
+            border-radius: 8px;
+            padding: 12px;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        #confirmPaymentButton {
+            background: #245c36;
+            color: white;
+        }
+
+        #cancelPaymentButton {
+            background: #eee;
+            color: #333;
+        }
+
+        @media (max-width: 650px) {
+            .booking-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-field.full {
+                grid-column: auto;
+            }
+
+            .booking-section {
+                padding: 17px;
+            }
+
+            .booking-product {
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .booking-product img {
+                width: 82px;
+                height: 82px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="booking-page">
+
+        <div class="booking-heading">
+            <h1>إتمام طلبكم 🌿</h1>
+            <p>مرحباً بكم في تعاونية النواجي الفلاحية</p>
+            <p>يرجى إدخال معلوماتكم لإتمام الطلب.</p>
+        </div>
+
+        <section class="booking-section">
+            <h2>👤 معلومات الزبون</h2>
+
+            <form id="bookingForm" novalidate>
+                <div class="booking-grid">
+
+                    <div class="booking-field">
+                        <label for="customerFirstName">الاسم الشخصي *</label>
+                        <input id="customerFirstName" type="text"
+                            autocomplete="given-name" placeholder="مثال: Yassine">
+                        <small id="firstNameError" class="field-error"></small>
+                    </div>
+
+                    <div class="booking-field">
+                        <label for="customerLastName">النسب *</label>
+                        <input id="customerLastName" type="text"
+                            autocomplete="family-name" placeholder="مثال: Boukhair">
+                        <small id="lastNameError" class="field-error"></small>
+                    </div>
+
+                    <div class="booking-field">
+                        <label for="customerCity">المدينة *</label>
+                        <input id="customerCity" type="text"
+                            autocomplete="address-level2" placeholder="المدينة">
+                        <small id="cityError" class="field-error"></small>
+                    </div>
+
+                    <div class="booking-field">
+                        <label for="customerPhone">رقم الهاتف *</label>
+                        <input id="customerPhone" type="tel"
+                            autocomplete="tel" placeholder="0612345678">
+                        <small id="phoneError" class="field-error"></small>
+                    </div>
+
+                    <div class="booking-field full">
+                        <label for="customerAddress">العنوان بالتفصيل *</label>
+                        <textarea id="customerAddress"
+                            autocomplete="street-address"
+                            placeholder="الحي، الشارع، رقم المنزل، وأي معلومات تساعد على التوصيل"></textarea>
+                        <small id="addressError" class="field-error"></small>
+                        <a class="maps-button" href="https://www.google.com/maps"
+                            target="_blank" rel="noopener">
+                            📍 تحديد موقعي على Google Maps
+                        </a>
+                    </div>
+
+                    <div class="booking-field full">
+                        <label for="customerEmail">البريد الإلكتروني (اختياري)</label>
+                        <input id="customerEmail" type="email"
+                            autocomplete="email" placeholder="example@email.com">
+                        <small id="emailError" class="field-error"></small>
+                    </div>
+
+                </div>
+            </form>
+        </section>
+
+        <section class="booking-section">
+            <h2>🛍️ المنتجات المختارة</h2>
+            <div id="bookingProducts" class="booking-products"></div>
+        </section>
+
+        <section class="booking-section">
+            <h2>💰 ملخص الطلب</h2>
+
+            <div class="booking-summary">
+                <div class="booking-summary-row">
+                    <span>المجموع قبل التخفيض</span>
+                    <strong id="bookingSubtotal">0 DH</strong>
+                </div>
+
+                <div class="booking-summary-row">
+                    <span>مجموع التخفيض</span>
+                    <strong id="bookingDiscount">- 0 DH</strong>
+                </div>
+
+                <div class="booking-summary-row booking-final-total">
+                    <span>المبلغ النهائي</span>
+                    <strong id="bookingTotal">0 DH</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="booking-section">
+            <h2>💵 طريقة الدفع</h2>
+
+            <input type="hidden" id="paymentMethod" value="">
+
+            <button type="button" id="paymentChoice" class="payment-choice">
+                الدفع عند الاستلام
+            </button>
+
+            <span id="paymentStatus">لم يتم تأكيد طريقة الدفع بعد.</span>
+        </section>
+
+        <section class="booking-section">
+            <button type="button" id="completeOrderButton"
+                class="complete-order-button">
+                تأكيد الطلب وإتمام العملية
+            </button>
+
+            <p class="booking-note">
+                بعد تسجيل طلبك بنجاح، سيتم فتح WhatsApp لإرسال تفاصيل الطلب إلى التعاونية.
+                يرجى الضغط على زر الإرسال داخل WhatsApp لإخبار التعاونية بطلبك.
+            </p>
+        </section>
+
+    </main>
+
+    <div id="paymentModal" class="payment-modal">
+        <div class="payment-modal-content">
+            <h3>تأكيد طريقة الدفع</h3>
+            <p>هل تريد اعتماد الدفع عند الاستلام؟</p>
+
+            <div class="payment-modal-actions">
+                <button type="button" id="confirmPaymentButton">نعم، تأكيد</button>
+                <button type="button" id="cancelPaymentButton">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supabase JavaScript SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Main project JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>

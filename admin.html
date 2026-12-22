@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الإدارة | تعاونية النواجي</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green: #263f32;
+            --green-light: #365a45;
+            --cream: #f7f5ed;
+            --gold: #c4a66a;
+            --text: #26352c;
+            --muted: #8b948b;
+            --white: #ffffff;
+            --border: #e8e9e1;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .topbar {
+            background: var(--green);
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            border: 1px solid rgba(255,255,255,.35);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .brand h1 {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .brand p {
+            color: #c5d0c6;
+            font-size: 11px;
+        }
+
+        .admin-label {
+            font-size: 12px;
+            color: #e2d5b6;
+            border: 1px solid rgba(255,255,255,.2);
+            padding: 7px 14px;
+            border-radius: 30px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .welcome .eyebrow {
+            color: #9b8150;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .welcome h2 {
+            font-size: 30px;
+            margin: 8px 0;
+            color: var(--green);
+        }
+
+        .welcome p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .search-card {
+            max-width: 720px;
+            margin: auto;
+            background: white;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 12px 40px rgba(38,63,50,.06);
+            border: 1px solid var(--border);
+        }
+
+        .search-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .search-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: #eef3ed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        .search-heading h3 {
+            font-size: 17px;
+            color: var(--green);
+        }
+
+        .search-heading p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .search-input {
+            width: 100%;
+            height: 57px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0 16px;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--green);
+            direction: ltr;
+            text-align: left;
+            outline: none;
+            transition: .2s;
+        }
+
+        .search-input:focus {
+            border-color: var(--green-light);
+            box-shadow: 0 0 0 3px rgba(54,90,69,.08);
+        }
+
+        .search-input::placeholder {
+            color: #b4bbb4;
+            font-weight: 400;
+        }
+
+        .search-button {
+            width: 100%;
+            height: 53px;
+            border: none;
+            border-radius: 10px;
+            background: var(--green);
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 16px;
+            transition: .25s;
+        }
+
+        .search-button:hover {
+            background: var(--green-light);
+            transform: translateY(-1px);
+        }
+
+        .search-button span {
+            margin-left: 7px;
+        }
+
+        .hint {
+            margin-top: 17px;
+            color: var(--muted);
+            font-size: 11px;
+            text-align: center;
+        }
+
+        .hint strong {
+            color: var(--green);
+            direction: ltr;
+            display: inline-block;
+            font-family: Arial, sans-serif;
+        }
+
+        .result-message {
+            display: none;
+            margin-top: 22px;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .result-message.error {
+            display: block;
+            background: #fff1ef;
+            color: #a33d32;
+            border: 1px solid #f2d5d0;
+        }
+
+        .result-message.info {
+            display: block;
+            background: #eef4ed;
+            color: var(--green);
+            border: 1px solid #dce8da;
+        }
+
+        .bottom-note {
+            max-width: 720px;
+            margin: 25px auto;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: #9ba198;
+            font-size: 11px;
+        }
+
+        @media (max-width: 600px) {
+            .topbar {
+                padding: 15px 5%;
+            }
+
+            .brand h1 {
+                font-size: 14px;
+            }
+
+            .admin-label {
+                font-size: 10px;
+                padding: 6px 9px;
+            }
+
+            .container {
+                margin: 38px auto;
+            }
+
+            .welcome h2 {
+                font-size: 24px;
+            }
+
+            .search-card {
+                padding: 23px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">🌿</div>
+            <div>
+                <h1>تعاونية النواجي الفلاحية</h1>
+                <p>منتجات الأركان الطبيعية</p>
+            </div>
+        </div>
+
+        <div class="admin-label">لوحة الإدارة</div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div class="eyebrow">NOWAJI ADMINISTRATION</div>
+            <h2>مرحباً بك في لوحة الإدارة</h2>
+            <p>ابحث عن الطلبيات وتابع تفاصيلها بكل سهولة.</p>
+        </section>
+
+        <section class="search-card">
+
+            <div class="search-heading">
+                <div class="search-icon">🔎</div>
+                <div>
+                    <h3>البحث عن طلبية</h3>
+                    <p>أدخل رقم الفاتورة للوصول إلى تفاصيل الطلب.</p>
+                </div>
+            </div>
+
+            <form id="searchForm">
+                <label class="field-label" for="invoiceNumber">
+                    رقم الفاتورة
+                </label>
+
+                <input
+                    type="text"
+                    id="invoiceNumber"
+                    class="search-input"
+                    placeholder="NOW-202612-0048"
+                    value="NOW-202612-0048"
+                    autocomplete="off"
+                    spellcheck="false"
+                >
+
+                <button type="submit" class="search-button">
+                    <span>⌕</span>
+                    البحث عن الفاتورة
+                </button>
+            </form>
+
+            <div class="hint">
+                مثال على رقم الفاتورة:
+                <strong>NOW-202612-0048</strong>
+            </div>
+
+            <div id="resultMessage" class="result-message"></div>
+
+        </section>
+
+        <div class="bottom-note">
+            هذه اللوحة مخصصة لإدارة طلبيات تعاونية النواجي.
+            سيتم عرض معلومات الزبائن والمنتجات والفواتير بعد ربط قاعدة البيانات.
+        </div>
+
+    </main>
+
+    <footer>
+        © 2026 تعاونية النواجي الفلاحية — جميع الحقوق محفوظة
+    </footer>
+
+    <script>
+        const searchForm = document.getElementById("searchForm");
+        const invoiceInput = document.getElementById("invoiceNumber");
+        const resultMessage = document.getElementById("resultMessage");
+
+        searchForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const invoiceNumber = invoiceInput.value.trim().toUpperCase();
+
+            resultMessage.className = "result-message";
+
+            if (!invoiceNumber) {
+                resultMessage.textContent = "المرجو إدخال رقم الفاتورة أولاً.";
+                resultMessage.classList.add("error");
+                return;
+            }
+
+            const invoicePattern = /^NOW-\d{6}-\d{4}$/;
+
+            if (!invoicePattern.test(invoiceNumber)) {
+                resultMessage.textContent =
+                    "رقم الفاتورة غير صالح. تأكد من كتابة الرقم بالشكل الصحيح.";
+                resultMessage.classList.add("error");
+                return;
+            }
+
+            resultMessage.textContent =
+                "تم قبول صيغة رقم الفاتورة: " + invoiceNumber +
+                ". واجهة البحث جاهزة، وسيتم جلب تفاصيل الطلبية من قاعدة البيانات بعد ربط النظام.";
+
+            resultMessage.classList.add("info");
+        });
+    </script>
+
+</body>
+</html>
+
