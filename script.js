@@ -1282,6 +1282,9 @@ document.addEventListener("DOMContentLoaded", function () {
             product_id: item.id,
             quantity: item.quantity
         }));
+        
+console.log("Supabase URL:", SUPABASE_URL);
+console.log("Supabase client:", supabaseClient);
 
         const { data, error } = await supabaseClient.rpc(
             "create_nowaji_order",
